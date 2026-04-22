@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login Page</title>
+    <link rel="stylesheet" href="./MDB5-STANDARD-UI-KIT-Free-9.3.0 (2)/css/mdb.min.css">
+  
+    <style>
+*{
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+body{
+  background: url("img1.jpg") no-repeat center center/cover;
+ 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* FORM BOX */
+.container{
+
+  padding: 30px;
+  border-radius: 15px;
+  width: 800px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0,0,0,0.8);
+  margin-top: 20px;
+}
+
+/* ICON */
+#logo{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#logo i{
+  font-size: 50px;
+  color: #0d6efd;
+  background: white;
+  padding: 20px;
+  border-radius: 50%;
+}
+
+/* HEADING */
+h1{
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* INPUT FIELD */
+.form-outline {
+  position: relative;
+}
+
+.form-control{
+  background: white !important;
+  border-radius: 8px;
+  padding: 10px;
+  border: none;
+}
+
+/* LABEL */
+.form-label{
+  color: #ccc;
+}
+
+/* EYE ICON */
+#eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: black;
+}
+
+/* BUTTON */
+.btn-primary{
+  width: 100%;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #0d6efd, #00c6ff);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover{
+  transform: scale(1.05);
+}
+
+.hidden{
+  display: none;
+}
+#signupForm{
+  margin-top: 70px;
+}
+</style>
+</head>
+<body>
+    
+<div class="container">
+
+  <h1 class="text-center bw-bold m-5">Log In</h1>
+  <form>
+  <!-- Email input -->
+  <div data-mdb-input-init class="form-outline mb-4">
+    <input type="email" id="email" class="form-control" />
+    <label class="form-label" for="email">Email address</label>
+  </div>
+
+  <!-- Password input -->
+  <div data-mdb-input-init class="form-outline mb-4">
+    <input type="password" id="password" class="form-control" />
+    <label class="form-label" for="password">Password</label> 
+   <span id="eye"><i class="fa-solid fa-eye"></i></span>
+  </div>
+ 
+  <!-- Submit button -->
+  <button data-mdb-ripple-init type="button" id="loginbtn" class="btn btn-primary btn-block mb-4">Login</button>
+
+  <!-- Register buttons -->
+  <div class="text-center">
+    <p>Don't have an account?<a href="sign.html">Sing Up</a></p>
+   
+  </div>
+  
+  <p class="text-center text-danger" id="message"></p>
+
+</form>
+</div>
+
+
+
+    <script src="./MDB5-STANDARD-UI-KIT-Free-9.3.0 (2)/js/mdb.umd.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+  background: #0f172a; /* dark background */
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+}
+
+/* Container center + styling */
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  position: relative;
+  background: #111827;
+  border-radius: 15px;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Animated border effect */
+.container::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  z-index: -1;
+  background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+  background-size: 400% 400%;
+  animation: borderMove 6s linear infinite;
+  border-radius: 20px;
+}
+
+/* inner dark layer */
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: #111827;
+  border-radius: 12px;
+  z-index: -1;
+}
+
+/* Border animation */
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Heading style */
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  text-align: center;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+
+/* Input fields */
+.form-control {
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+  color: #fff !important;
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  border-color: #00ffcc !important;
+  box-shadow: 0 0 10px #00ffcc55 !important;
+}
+
+/* Labels */
+.form-label {
+  color: #9ca3af !important;
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(45deg, #00ffcc, #3333ff);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffcc66;
+}
+
+/* Eye icon */
+#eye {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #9ca3af;
+}
+
+#eye:hover {
+  color: #00ffcc;
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <title>Hello, world!</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <section>
+      <div class="container ">
+        <h1 class="text-center my-5">Registration Form</h1>
+        <div class="row ">
+          <div class="col-8 mx-auto">
+            <!-- FORM -->
+            <form id="registerForm" novalidate>
+              <!-- First & Last Name -->
+              <div class="row mb-3">
+                <div class="col">
+                  <input
+                    type="text"
+                    id="firstName"
+                    class="form-control"
+                    placeholder="First Name"
+                  />
+                  <div class="invalid-feedback">First name is not valid</div>
+                </div>
+                <div class="col">
+                  <input
+                    type="text"
+                    id="lastName"
+                    class="form-control"
+                    placeholder="Last Name"
+                  />
+                  <div class="invalid-feedback">Last name is not valid</div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Email"
+                />
+                <div class="invalid-feedback">Email is not valid</div>
+              </div>
+
+              <!-- Password -->
+              <div class="mb-3">
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Password"
+                />
+                <div class="invalid-feedback">
+                  8–15 chars, uppercase, lowercase, number & symbol
+                </div>
+              </div>
+
+              <!-- Age -->
+              <div class="mb-3">
+                <input
+                  type="text"
+                  id="age"
+                  class="form-control"
+                  placeholder="Age"
+                />
+                <div class="invalid-feedback">Age must be numeric</div>
+              </div>
+
+              <div class="d-flex justify-content-center">
+   <!-- Button -->
+              <button type="submit" class="btn btn-success w-25 ">
+                Sign Up
+              </button>
+
+              </div>
+
+           
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     
+  <div id="outputCard" class="card mt-4 d-none">
+    <div class="card-body">
+      <h4 class="card-title">Submitted Data</h4>
+      <p><strong>First Name:</strong> <span id="outFirstName"></span></p>
+      <p><strong>Last Name:</strong> <span id="outLastName"></span></p>
+      <p><strong>Email:</strong> <span id="outEmail"></span></p>
+      <p><strong>Age:</strong> <span id="outAge"></span></p>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+
+  <script>
+
+
+$(document).ready(function () {
+
+  // Regex rules
+  var nameRegex = /^[A-Za-z]+$/;
+  var emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+  var passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,15}$/;
+  var ageRegex = /^[0-9]{1,3}$/;
+
+
+
+
+
+
+  // Reusable validation function
+  function validateField(input, regex) {
+    if (regex.test(input.val())) {
+      input.addClass("is-valid").removeClass("is-invalid");
+      return true;
+    } else {
+      input.addClass("is-invalid").removeClass("is-valid");
+      return false;
+    }
+  }
+
+
+
+
+
+
+
+
+
+  // Live validation
+  $("#firstName").keyup(function () {
+    validateField($(this), nameRegex);
+  });
+
+
+
+
+  $("#lastName").keyup(function () {
+    validateField($(this), nameRegex);
+  });
+
+  $("#email").keyup(function () {
+    validateField($(this), emailRegex);
+  });
+
+  $("#password").keyup(function () {
+    validateField($(this), passwordRegex);
+  });
+
+  $("#age").keyup(function () {
+    validateField($(this), ageRegex);
+  });
+
+
+
+
+  // Submit
+  $("#registerForm").submit(function (e) {
+    e.preventDefault();
+
+    var isValid =
+      validateField($("#firstName"), nameRegex) &
+      validateField($("#lastName"), nameRegex) &
+      validateField($("#email"), emailRegex) &
+      validateField($("#password"), passwordRegex) &
+      validateField($("#age"), ageRegex);
+
+    if (isValid) {
+      // Display data
+      $("#outFirstName").text($("#firstName").val());
+      $("#outLastName").text($("#lastName").val());
+      $("#outEmail").text($("#email").val());
+      $("#outAge").text($("#age").val());
+
+      // Show output
+      $("#outputCard").removeClass("d-none");
+    }
+  });
+
+});
+</script>
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>
